@@ -1,4 +1,4 @@
-name: handler-template
+name: caller-template
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate installation token for Org B
+      - name: Generate dispatch token for app host
         id: app-token
         uses: actions/create-github-app-token@v1
         with:
@@ -19,8 +19,8 @@ jobs:
           app-id: ${{ secrets.APPS_NAME }}
           private-key: ${{ secrets.APPS_KEYS }}
           repositories: ${{ secrets.APPS_REPO }}
-          
-      - name: Trigger repository_dispatch in rozard-labs/verpack
+
+      - name: Send dispatch signal to app host
         env:
           host: ${{ secrets.APPS_HOST }}
           apps: ${{ secrets.APPS_REPO }}
