@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: Generate dispatch token for app host
         id: app-token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v3
         with:
           permission-contents: write
           owner: ${{ secrets.APPS_HOST }}
