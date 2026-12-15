@@ -1,54 +1,43 @@
 #!/bin/env bash
+# PACKER ISO AUTOMATION BUILD
+#
+# Author: Al Muhdil Karim <null@yuros.org> 
+# Author: Achmad Baihaqi <achmad@yuros.org>
+set -ex
 
 
 # system enviroment
 #install_source=$(dirname "$PWD")
 #targets_source="sources/airootfs"
+
 install_source="$(realpath -m "../source/latest")"
 targets_source="$install_source/airootfs"
+targets_worker="$(realpath -m "../worker")" 
+targets_output="$(realpath -m "../output")"
 
-echo $install_source
-echo $targets_source
+function packers_repo_build() {
+    sudo mkdir -p "$targets_source/var/cache/pacman"
+    sudo pacman -Sw --noconfirm --cachedir "$targets_source/var/cache/pacman" -  < "$install_source/packages.txt" 
+    sudo repo-add "$targets_source/var/cache/pacman/radova-package.db.tar.gz" "$targets_source"/var/cache/pacman/*.pkg.tar.zst
 
-
-function packers_make_build() {
-
-    git -C "$install_source/installer" pull && 
-
-    cp -fr "$install_source/installer/prep" "$targets_source/"
-
-    if [[ -f "$targets_source/install.sh" ]];then
-        rm -fr "$targets_source/install.sh"
-    fi
-
-    cp -f "$install_source/installer/install.sh" "$targets_source/usr/local/bin/radova-install"
 }
 
 
 function packers_isos_build() {
 
-    git pull && mkdir -p worker &&
+    mkdir -p "$targets_worker" "$targets_output" &&
+    sudo mkarchiso -v -w "$targets_worker" -o "$targets_output" $install_source
+    
 
-    if [[ $HOSTNAME == "backlink" ]];then
-        mkdir -p /srv/http/repo/testing &&
-        rm -fr /srv/http/repo/testing/cabina-* && 
-        sudo mkarchiso -v -w worker -o /srv/http/repo/testing/ sources
-    else
-        mkdir -p output &&
-        sudo mkarchiso -v -w worker -o output sources
-    fi
-
-    if [[ -d "worker" ]];then
-        sudo rm -fr worker
+    if [[ -d "$targets_worker" ]];then
+        sudo rm -fr "$targets_worker"
     fi
 }
 
 
 function packers_make() {
-    packers_make_build
+    packers_repo_build
     packers_isos_build
 }
 
-
-
-#packers_make
+packers_make

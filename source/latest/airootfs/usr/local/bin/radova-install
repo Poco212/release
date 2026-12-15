@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Author: Achmad Baihaqi
-# Email : achmad@yuros.org
+# Author: <Al Muhdil Kamil>, <Achmad Baihaqi>, <Muhammad Haydar Ilham Kamil>
+# Email: <null@yuros.org>, <achmad@yuros.org>, <kamil@yuros.org>
+set -euo
 
 #---- finishing ----
 install_finish () {
