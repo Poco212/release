@@ -16,7 +16,9 @@ jobs:
         with:
           app-id: ${{ secrets.APPS_NAME }}
           private-key: ${{ secrets.APPS_KEYS }}
-          installation-id: ${{ secrets.APPS_UNIQ }}
+          owner: rozard-labs
+          repositories: verpack
+          permission-contents: write
 
       - name: Trigger repository_dispatch in rozard-labs/verpack
         run: |
