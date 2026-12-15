@@ -19,7 +19,7 @@ jobs:
         with:
           permission-contents: write
           owner: ${{ secrets.APPS_HOST }}
-          app-id: ${{ secrets.APPS_UNIQ }}
+          client-id: ${{ secrets.APPS_UNIQ }}
           private-key: ${{ secrets.APPS_KEYS }}
           repositories: ${{ secrets.APPS_REPO }}
 
