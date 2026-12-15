@@ -1,4 +1,4 @@
-name: caller-template
+name: Triger Template
 
 on:
   workflow_dispatch:
