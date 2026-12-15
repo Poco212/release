@@ -5,9 +5,12 @@ on:
   push:
     branches:
       - main
+  repository_dispatch:
+    types: [testing-callback]
 
 jobs:
   dispatch:
+    if: github.event_name != 'repository_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Generate dispatch token for app host
@@ -30,4 +33,14 @@ jobs:
             --header "Accept: application/vnd.github+json" \
             --header "Authorization: Bearer ${{ steps.app-token.outputs.token }}" \
             --header "X-GitHub-Api-Version: 2022-11-28" \
-            --data '{"event_type":"testing-handle","client_payload":{"source_repo":"${{ github.repository }}","sha":"${{ github.sha }}"}}'
+            --data '{"event_type":"testing-triger","client_payload":{"node_user":"${{ github.repository_owner }}", "node_repo":"${{ github.repository }}","sha":"${{ github.sha }}"}}'
+  
+  handler:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display Output Value
+        run: |
+          echo "task: ${{ github.event.client_payload.task }}"
+          echo "date: ${{ github.event.client_payload.date }}"
+          echo "stat: ${{ github.event.client_payload.stat }}"
