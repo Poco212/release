@@ -1,4 +1,4 @@
-name: app-caller
+name: handler-template
 
 on:
   workflow_dispatch:
@@ -30,4 +30,4 @@ jobs:
             --header "Accept: application/vnd.github+json" \
             --header "Authorization: Bearer ${{ steps.app-token.outputs.token }}" \
             --header "X-GitHub-Api-Version: 2022-11-28" \
-            --data '{"event_type":"content-updated","client_payload":{"source_repo":"${{ github.repository }}","sha":"${{ github.sha }}"}}'
+            --data '{"event_type":"testing-handle","client_payload":{"source_repo":"${{ github.repository }}","sha":"${{ github.sha }}"}}'
