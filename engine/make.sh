@@ -2,8 +2,13 @@
 
 
 # system enviroment
-install_source=$(dirname "$PWD")
-targets_source="sources/airootfs"
+#install_source=$(dirname "$PWD")
+#targets_source="sources/airootfs"
+install_source="$(realpath -m "../source/latest")"
+targets_source="$install_source/airootfs"
+
+echo $install_source
+echo $targets_source
 
 
 function packers_make_build() {
@@ -46,4 +51,4 @@ function packers_make() {
 
 
 
-packers_make
+#packers_make
