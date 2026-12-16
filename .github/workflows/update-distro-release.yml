@@ -8,7 +8,7 @@ on:
     paths:
       - 'source/**'
   repository_dispatch:
-    types: [update-profile-release]
+    types: [tupdate-distro-release]
 
 jobs:
   dispatch:
@@ -35,7 +35,7 @@ jobs:
             --header "Accept: application/vnd.github+json" \
             --header "Authorization: Bearer ${{ steps.app-token.outputs.token }}" \
             --header "X-GitHub-Api-Version: 2022-11-28" \
-            --data '{"event_type":"testing-triger","client_payload":{"task_id":"${{ github.run_id }}", "node_repo":"${{ github.repository }}","sha":"${{ github.sha }}"}}'
+            --data '{"event_type":"tupdate-distro-release","client_payload":{"task_id":"${{ github.run_id }}", "node_repo":"${{ github.repository }}","sha":"${{ github.sha }}"}}'
 
   handler:
     if: github.event_name == 'repository_dispatch'
