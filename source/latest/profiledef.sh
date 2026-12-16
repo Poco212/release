@@ -6,7 +6,7 @@
 iso_name="radova-linux"
 iso_label="Radova_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
 iso_publisher="Radova <https://radova.org>"
-iso_application="Radova Live/Rescue DVD"
+iso_application="Radova Rescue Module"
 iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)"
 install_dir="arch"
 buildmodes=('iso')
