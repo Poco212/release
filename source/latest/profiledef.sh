@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2034
 # author : al muhdil karim <null@yuros.org>
-# author : achmad baihaqi <achmad@yuros.org>
+# author : achmad baihaqi  <achmad@yuros.org>
 
 iso_name="radova-linux"
 iso_label="Radova_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
