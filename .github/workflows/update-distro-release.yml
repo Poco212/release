@@ -1,4 +1,4 @@
-name: Update Release
+name: Update Distro Release
 
 on:
   workflow_dispatch:
