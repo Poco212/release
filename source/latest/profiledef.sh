@@ -2,8 +2,8 @@
 # shellcheck disable=SC2034
 
 iso_name="radova-linux"
-iso_label="RADOVA_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
-iso_publisher="Radova <https://blackbird.yuros.org>"
+iso_label="Radova_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
+iso_publisher="Radova <https://radova.org>"
 iso_application="Radova Live/Rescue DVD"
 iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)"
 install_dir="arch"
