@@ -1,9 +1,9 @@
 #!/bin/env bash
 # PACKER ISO AUTOMATION BUILD
-#
+# License: BSD 4-Clause License
 # Author: Al Muhdil Karim <null@yuros.org> 
 # Author: Achmad Baihaqi <achmad@yuros.org>
-set -ex
+set -e
 
 
 # system enviroment
@@ -16,19 +16,31 @@ targets_worker="$(realpath -m "../worker")"
 targets_output="$(realpath -m "../output")"
 
 function packers_repo_build() {
-    sudo mkdir -p "$targets_source/var/cache/pacman"
-    sudo pacman -Sw --noconfirm --cachedir "$targets_source/var/cache/pacman" -  < "$install_source/packages.txt" 
-    sudo repo-add "$targets_source/var/cache/pacman/radova-package.db.tar.gz" "$targets_source"/var/cache/pacman/*.pkg.tar.zst
+    if [ ! -d "$targets_source" ];then
+        echo "Error: folder airootfs not found"
+        exit 1
+    else
+        sudo mkdir -p "$targets_source/var/cache/pacman"
+    fi
+    if [ ! -f "$install_source/packages.txt" ];then
+        echo "Error: file packages.txt not found"
+        exit 1
+    else
+        sudo pacman -Sw --noconfirm --cachedir "$targets_source/var/cache/pacman" -  < "$install_source/packages.txt" 
+    fi
 
+    sudo repo-add "$targets_source/var/cache/pacman/radova-package.db.tar.gz" "$targets_source"/var/cache/pacman/*.pkg.tar.zst
 }
 
 
 function packers_isos_build() {
-
-    mkdir -p "$targets_worker" "$targets_output" &&
-    sudo mkarchiso -v -w "$targets_worker" -o "$targets_output" $install_source
-    
-
+    mkdir -p "$targets_worker" "$targets_output" && 
+    if [ ! -d "$targets_worker" && ! -d "$targets_output" ];then
+        echo "Error: Folders worker and output not found"
+        exit 1
+    else
+        sudo mkarchiso -v -w "$targets_worker" -o "$targets_output" $install_source
+    fi
     if [[ -d "$targets_worker" ]];then
         sudo rm -fr "$targets_worker"
     fi
