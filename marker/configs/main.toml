@@ -1,4 +1,4 @@
-baseURL = "https://radova/release"
+baseURL = "https://radova/release/"
 languageCode = "id"
 defaultContentLanguage = "id"
 title = "Radova Linux — OS Release Chapters"
