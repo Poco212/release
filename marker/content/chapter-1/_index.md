@@ -1,6 +1,6 @@
 ---
-title: "Ikaria"
-slugs: "Ikaria"
+title: "Zakaria"
+slugs: "Zakaria"
 chapter: 1
 latitude: "33.7417"
 longitude: "133.6373"
