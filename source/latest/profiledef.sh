@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2034
-# author : al muhdil karim <null@yuros.org>
+# author : al muhdil karim <nulls@yuros.org>
 # author : achmad baihaqi  <achmad@yuros.org>
 
 iso_name="radova-linux"
