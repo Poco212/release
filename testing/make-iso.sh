@@ -26,7 +26,9 @@ function packers_repo_build() {
         echo "Error: file packages.txt not found"
         exit 1
     else
-        sudo pacman -Sw --noconfirm --cachedir "$targets_source/var/cache/pacman" -  < "$install_source/packages.txt" 
+        sudo mkdir -p "$targets_source/var/cache/pacman/tempdb" 
+        sudo pacman -Syw --noconfirm --dbpath "$targets_source/var/cache/pacman/tempdb" --cachedir "$targets_source/var/cache/pacman" -  < "$install_source/packages.txt" 
+        sudo rm -fr "$targets_source/var/cache/pacman/tempdb"
     fi
 
     sudo repo-add "$targets_source/var/cache/pacman/radova-package.db.tar.gz" "$targets_source"/var/cache/pacman/*.pkg.tar.zst
