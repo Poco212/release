@@ -1118,9 +1118,9 @@ while true; do
     done
     echo
     if (( action_sel == 0 )); then
-        printf " [Yes, install]     No, change it\n"
+        printf " \e[47;30m Yes, install \e[0m   No, change it\n"
     else
-        printf "  Yes, install     [No, change it]\n"
+        printf "  Yes, install   \e[47;30m No, change it \e[0m\n"
     fi
     IFS= read -rsn1 key
     if [[ "$key" == $'\x1b' ]]; then
